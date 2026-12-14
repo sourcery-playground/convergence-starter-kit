@@ -32,3 +32,6 @@ it is reviewed in the monthly Convergence Review. Owner: see CODEOWNERS. -->
 
 ## Risk tier and rung for this repository
 - Default tier: Standard. Highest rung: 3 Execute (a human approves every merge).
+
+## Keeping this file current
+- Review it in the monthly Convergence Review; the Convergence metrics workflow flags it as stale after 90 days without a change.
