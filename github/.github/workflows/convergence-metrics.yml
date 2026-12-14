@@ -22,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           sparse-checkout: .github
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Compute metrics
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -36,7 +36,7 @@ jobs:
         run: |
           node .github/scripts/convergence-metrics.mjs "$GITHUB_REPOSITORY" --days "$DAYS" --key "$KEY" | tee -a "$GITHUB_STEP_SUMMARY"
           node .github/scripts/convergence-metrics.mjs "$GITHUB_REPOSITORY" --days "$DAYS" --key "$KEY" --json > convergence-metrics.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: convergence-metrics
           path: convergence-metrics.json
