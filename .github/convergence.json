@@ -1,0 +1,48 @@
+{
+  "$comment": "Settings for this repository's own Convergence check (the kit dogfoods itself). Changes link a GitHub issue (#12) or a KIT-12 key.",
+  "issueKeyPattern": "(\\bKIT-\\d+\\b|#\\d+)",
+  "regulated": false,
+  "tierMaxRung": {
+    "low": 4,
+    "standard": 3,
+    "sensitive": 3,
+    "regulated": 2
+  },
+  "lowPaths": [
+    "**/*.md",
+    "docs/**"
+  ],
+  "sensitivePaths": [
+    ".github/workflows/**",
+    ".github/scripts/**",
+    ".github/convergence.json",
+    "github/.github/scripts/**",
+    "agents/tiers/**"
+  ],
+  "publicApiPaths": [],
+  "dependencyFiles": [
+    "package.json",
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    "requirements*.txt",
+    "pyproject.toml",
+    "poetry.lock",
+    "go.mod",
+    "go.sum",
+    "pom.xml",
+    "build.gradle*",
+    "Gemfile*",
+    "*.csproj",
+    "Cargo.toml",
+    "composer.json"
+  ],
+  "configPaths": [
+    "**/config/**",
+    "**/*.env*",
+    "**/settings.*",
+    "**/permissions*",
+    "**/*.yaml",
+    "**/*.yml"
+  ]
+}

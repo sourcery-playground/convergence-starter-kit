@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": ["Read(./**)", "Edit(./src/**)", "Edit(./test/**)", "Edit(./tests/**)", "Edit(./docs/**)"],
+    "ask": ["Bash"],
+    "deny": [
+      "Read(./.env)", "Read(./.env.*)", "Read(./**/secrets/**)", "Read(./**/*.pem)", "Read(./**/*.key)",
+      "WebFetch", "Bash(curl:*)", "Bash(wget:*)",
+      "Bash(git push:*)", "Edit(./.github/**)", "Edit(./infra/**)", "Edit(./**/migrations/**)"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$comment": "Settings for the Convergence check. Globs support * (within a folder) and ** (any depth).",
+  "issueKeyPattern": "\\b(PROJ|OPS)-\\d+\\b",
+  "regulated": false,
+  "tierMaxRung": { "low": 4, "standard": 3, "sensitive": 3, "regulated": 2 },
+  "lowPaths": ["docs/**", "**/*.md", "**/test/**", "**/tests/**", "**/*.test.*", "**/*.spec.*", "tools/internal/**"],
+  "sensitivePaths": ["**/auth/**", "**/security/**", "**/payments/**", "**/billing/**", "**/migrations/**", "infra/**", "terraform/**", "**/*.tf", ".github/workflows/**"],
+  "publicApiPaths": ["api/**", "**/openapi*.{yml,yaml,json}", "**/*.proto", "**/routes/**"],
+  "dependencyFiles": ["package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "requirements*.txt", "pyproject.toml", "poetry.lock", "go.mod", "go.sum", "pom.xml", "build.gradle*", "Gemfile*", "*.csproj", "Cargo.toml", "composer.json"],
+  "configPaths": ["**/config/**", "**/*.env*", "**/settings.*", "**/permissions*", "**/*.yaml", "**/*.yml"]
+}

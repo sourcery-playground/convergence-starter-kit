@@ -1,0 +1,14 @@
+# Copy to .github/CODEOWNERS. Code owner review is required by the ruleset, so every path
+# listed here needs an approval from its owners. List only Sensitive paths, so routine
+# work is not slowed down. Keep this in step with "sensitivePaths" in .github/convergence.json.
+
+/auth/                @your-org/security
+/security/            @your-org/security
+/payments/            @your-org/payments-owners @your-org/security
+/billing/             @your-org/payments-owners
+/db/migrations/       @your-org/data-owners
+/infra/               @your-org/platform
+*.tf                  @your-org/platform
+/.github/workflows/   @your-org/platform
+/.github/convergence.json  @your-org/engineering-leads
+/AGENTS.md            @your-org/engineering-leads

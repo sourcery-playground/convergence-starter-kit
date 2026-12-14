@@ -1,0 +1,42 @@
+# Convergence metrics: Layer 1 and 2 metrics for this repository, written to the run summary.
+# Runs every Monday and on demand (Actions → Convergence metrics → Run workflow).
+name: Convergence metrics
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Days to look back"
+        default: "30"
+      key:
+        description: "Issue key pattern (regular expression)"
+        default: "\\b[A-Z][A-Z0-9]+-\\d+\\b"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compute metrics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DAYS: ${{ inputs.days || '30' }}
+          KEY: ${{ inputs.key || '\b[A-Z][A-Z0-9]+-\d+\b' }}
+        run: |
+          node .github/scripts/convergence-metrics.mjs "$GITHUB_REPOSITORY" --days "$DAYS" --key "$KEY" | tee -a "$GITHUB_STEP_SUMMARY"
+          node .github/scripts/convergence-metrics.mjs "$GITHUB_REPOSITORY" --days "$DAYS" --key "$KEY" --json > convergence-metrics.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: convergence-metrics
+          path: convergence-metrics.json

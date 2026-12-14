@@ -1,0 +1,41 @@
+# Convergence check: links each PR to its Contract (issue key), records AI involvement,
+# computes the risk tier from the files changed, and runs the skip test.
+# Make the "convergence-check" job a required status check on the default branch.
+name: Convergence check
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  convergence-check:
+    name: convergence-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const run = require('./.github/scripts/convergence-check.js');
+            await run({ github, context, core });
+      # Optional: raise the Jira issue's tier for Sensitive and Regulated changes.
+      # Set the JIRA_AUTOMATION_WEBHOOK secret to an incoming-webhook rule (see jira/automation-rules.md).
+      - name: Tell Jira about the tier
+        if: always() && (steps.check.outputs.tier == 'sensitive' || steps.check.outputs.tier == 'regulated')
+        env:
+          HOOK: ${{ secrets.JIRA_AUTOMATION_WEBHOOK }}
+          ISSUES: ${{ steps.check.outputs.issues }}
+          TIER: ${{ steps.check.outputs.tier }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "No JIRA_AUTOMATION_WEBHOOK secret; skipping."; exit 0; fi
+          T="$(echo "${TIER:0:1}" | tr a-z A-Z)${TIER:1}"
+          curl -sS -X POST -H 'Content-Type: application/json' \
+            --data "{\"issues\": ${ISSUES}, \"tier\": \"${T}\"}" "$HOOK"

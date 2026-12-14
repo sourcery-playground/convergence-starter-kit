@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(./**)", "Edit(./**)",
+      "Bash(npm run build)", "Bash(npm run test:*)", "Bash(npm test:*)", "Bash(npm run lint:*)",
+      "Bash(git status)", "Bash(git diff:*)", "Bash(git checkout -b:*)", "Bash(git add:*)", "Bash(git commit:*)"
+    ],
+    "ask": ["Bash(git push:*)", "Bash(npm install:*)", "WebFetch"],
+    "deny": [
+      "Read(./.env)", "Read(./.env.*)", "Read(./**/secrets/**)", "Read(./**/*.pem)", "Read(./**/*.key)",
+      "Bash(git push origin main:*)", "Bash(git push --force:*)", "Bash(git push -f:*)",
+      "Edit(./.github/workflows/**)", "Edit(./.github/convergence.json)", "Edit(./.claude/settings.json)",
+      "Bash(curl:*)", "Bash(wget:*)"
+    ]
+  }
+}
