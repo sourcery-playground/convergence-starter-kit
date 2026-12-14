@@ -85,10 +85,13 @@ module.exports = async ({ github, context, core }) => {
   try {
     const current = pr.labels.map((l) => l.name);
     const stale = current.filter((n) => (n.startsWith("tier:") || ["ai-assisted", "no-ai"].includes(n)) && !want.includes(n));
-    for (const name of stale) await github.rest.issues.removeLabel({ ...context.repo, issue_number: pr.number, name });
+    for (const name of stale) {
+      // A parallel run may already have removed it.
+      await github.rest.issues.removeLabel({ ...context.repo, issue_number: pr.number, name }).catch((e) => { if (e.status !== 404) throw e; });
+    }
     await github.rest.issues.addLabels({ ...context.repo, issue_number: pr.number, labels: want.filter((n) => n !== "unknown") });
   } catch (e) {
-    core.warning(`Could not update labels (fork PRs have a read-only token): ${e.message}`);
+    core.warning(`Could not update labels (on fork PRs the token is read-only): ${e.message}`);
   }
 
   const yes = (b) => (b ? "yes" : "no");

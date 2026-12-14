@@ -6,6 +6,11 @@ on:
   pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review]
 
+# One run per PR at a time; a newer event cancels the older run.
+concurrency:
+  group: convergence-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   pull-requests: write
